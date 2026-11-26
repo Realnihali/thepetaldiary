@@ -55,6 +55,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -63,7 +64,8 @@ body {
   color: var(--ink);
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
 }
 
 img {
@@ -317,6 +319,7 @@ h1, h2, h3, h4, .serif {
   color: var(--ink-soft);
   position: relative;
   padding: 0.25rem 0;
+  white-space: nowrap;
 }
 
 .nav-links a::after {
@@ -1113,29 +1116,45 @@ textarea.form-control {
   }
 }
 
-@media (max-width: 768px) {
-  .section {
-    padding: 3.8rem 0;
-  }
+@media (max-width: 960px) {
   .mobile-toggle {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .nav-actions .nav-admin-link {
+    display: none;
   }
   .nav-links {
     position: fixed;
-    top: 78px;
+    top: 68px;
     left: 0;
     right: 0;
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
     background: var(--bg-cream);
     border-bottom: 1px solid var(--border-subtle);
     flex-direction: column;
     align-items: flex-start;
-    padding: 1.5rem;
-    gap: 1rem;
+    padding: 1.25rem 1.5rem 2rem;
+    gap: 0.85rem;
     display: none;
     box-shadow: var(--shadow-card);
+    z-index: 150;
   }
   .nav-links.open {
     display: flex;
+  }
+  .nav-mobile-admin {
+    display: block !important;
+    width: 100%;
+    padding-top: 0.75rem;
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--border-subtle);
   }
   .nav-dropdown-menu {
     position: static;
@@ -1147,15 +1166,66 @@ textarea.form-control {
     padding: 0.35rem 0 0 1rem;
     background: transparent;
   }
+}
+
+@media (max-width: 768px) {
+  .top-bar {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.75rem;
+    line-height: 1.4;
+  }
+  .nav-wrap {
+    height: 68px;
+    gap: 0.75rem;
+  }
+  .brand-logo {
+    gap: 0.55rem;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-size: 1.22rem;
+  }
+  .brand-tagline {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+  .section {
+    padding: 3.4rem 0;
+  }
   .hero {
-    min-height: 66vh;
+    min-height: 74vh;
+    padding: 3.25rem 0 4rem;
+    align-items: flex-start;
+  }
+  .hero-bg {
+    background-position: right bottom;
   }
   .hero-overlay {
     background: linear-gradient(
       180deg,
-      rgba(251, 248, 244, 0.94) 0%,
-      rgba(251, 248, 244, 0.86) 100%
+      rgba(251, 248, 244, 0.92) 0%,
+      rgba(251, 248, 244, 0.82) 55%,
+      rgba(251, 248, 244, 0.58) 100%
     );
+  }
+  .hero h1 {
+    font-size: 2.35rem;
+  }
+  .hero p {
+    font-size: 0.98rem;
+  }
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-cta .btn {
+    width: 100%;
   }
   .designs-grid,
   .categories-grid,
@@ -1166,6 +1236,6 @@ textarea.form-control {
     grid-template-columns: 1fr;
   }
   .form-card, .prose {
-    padding: 1.5rem;
+    padding: 1.4rem;
   }
 }

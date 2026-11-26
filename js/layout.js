@@ -84,6 +84,7 @@
               <li><a href="${prefix}about.html" class="${currentPath.includes("about") ? "active" : ""}">About Us</a></li>
               <li><a href="${prefix}faq.html" class="${currentPath.includes("faq") ? "active" : ""}">FAQ</a></li>
               <li><a href="${prefix}contact.html" class="${currentPath.includes("contact") ? "active" : ""}">Contact</a></li>
+              <li class="nav-mobile-admin" style="display:none;"><a href="${prefix}admin.html">Studio Admin</a></li>
             </ul>
           </nav>
 
