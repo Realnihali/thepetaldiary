@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Admin Dashboard | The Petal Diary – Invitations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div id="site-header-host"></div>
+
+  <main class="admin-shell">
+    <div class="container">
+      <!-- Login View -->
+      <section id="admin-login-view" class="admin-login-card">
+        <span class="eyebrow">Owner Access Only</span>
+        <h1 style="font-size: 2.1rem; margin-bottom: 0.5rem;">Studio Admin Login</h1>
+        <p style="color: var(--ink-muted); font-size: 0.92rem; margin-bottom: 1.75rem;">
+          Sign in to manage invitation designs, set individual INR prices, and view customer orders.
+        </p>
+        <form id="admin-login-form" style="display:flex; flex-direction:column; gap:1rem; text-align:left;">
+          <div class="form-group">
+            <label for="admin-password-input">Administrator Password</label>
+            <input type="password" id="admin-password-input" class="form-control" required placeholder="Enter studio password" />
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Enter Studio Dashboard</button>
+          <p style="font-size: 0.78rem; color: var(--ink-muted); text-align:center;">
+            Default initial password: <code>admin123</code> (please change in Studio Settings).
+          </p>
+        </form>
+      </section>
+
+      <!-- Authenticated Dashboard View -->
+      <section id="admin-dashboard-view" style="display: none;">
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow">The Petal Diary</span>
+            <h1 style="font-size: 2.25rem;">Studio Admin Dashboard</h1>
+          </div>
+          <div style="display:flex; gap:0.75rem; align-items:center;">
+            <a href="collections.html" class="btn btn--outline btn--sm">View Live Storefront</a>
+            <button type="button" id="admin-logout-btn" class="btn btn--sm" style="background: var(--bg-beige);">Log Out</button>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-tab="designs">Catalogue Designs</button>
+          <button type="button" class="admin-tab" data-tab="orders">Incoming Orders (<span id="orders-count">0</span>)</button>
+          <button type="button" class="admin-tab" data-tab="enquiries">Customer Enquiries (<span id="enquiries-count">0</span>)</button>
+          <button type="button" class="admin-tab" data-tab="settings">Studio Settings</button>
+        </div>
+
+        <!-- Tab 1: Catalogue Designs -->
+        <div class="admin-panel active" id="panel-designs">
+          <div class="admin-split">
+            <div class="form-card" style="padding: 1.75rem;">
+              <h2 id="design-form-heading" style="font-size: 1.6rem; margin-bottom: 1rem;">Add New Design</h2>
+              <form id="admin-design-form" style="display:flex; flex-direction:column; gap:1rem;">
+                <input type="hidden" id="df-id" />
+                <input type="hidden" id="df-existing-image" />
+
+                <div class="form-group">
+                  <label for="df-image">Design Preview Image *</label>
+                  <div class="image-upload-box">
+                    <img id="df-preview" class="image-upload-preview" src="" alt="Preview" />
+                    <input type="file" id="df-image" accept="image/jpeg,image/png,image/webp,image/gif" class="form-control" />
+                    <small style="color: var(--ink-muted); display:block; margin-top:0.4rem;">Upload JPG, PNG, or WebP. Leave empty when editing to keep current image.</small>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="df-name">Design Name *</label>
+                  <input type="text" id="df-name" class="form-control" required placeholder="e.g. Blush Rose & Eucalyptus Suite" />
+                </div>
+
+                <div class="form-group">
+                  <label for="df-category">Category *</label>
+                  <select id="df-category" class="form-control" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label for="df-price">Price in INR (₹) *</label>
+                  <input type="number" id="df-price" class="form-control" required min="1" step="1" placeholder="e.g. 1499" />
+                </div>
+
+                <div class="form-group">
+                  <label for="df-description">Description *</label>
+                  <textarea id="df-description" class="form-control" required placeholder="Describe the aesthetic, florals, and style..."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="df-custom">Customisation Information *</label>
+                  <textarea id="df-custom" class="form-control" required placeholder="What can be customised (names, language, formats, delivery time)..."></textarea>
+                </div>
+
+                <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.92rem; cursor:pointer;">
+                  <input type="checkbox" id="df-featured" />
+                  <span>Mark as <strong>Featured</strong> on Homepage</span>
+                </label>
+
+                <div style="display:flex; gap:0.75rem; margin-top:0.4rem;">
+                  <button type="submit" class="btn btn--primary" style="flex:1;" id="df-submit-btn">Save Design</button>
+                  <button type="button" class="btn btn--outline" id="df-cancel-btn" style="display:none;">Cancel Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Preview</th>
+                    <th>Design &amp; Category</th>
+                    <th>Price (₹)</th>
+                    <th>Featured</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-designs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Incoming Orders -->
+        <div class="admin-panel" id="panel-orders">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order Ref &amp; Date</th>
+                  <th>Design &amp; Price</th>
+                  <th>Customer</th>
+                  <th>Event &amp; Customisation</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Customer Enquiries -->
+        <div class="admin-panel" id="panel-enquiries">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Ref &amp; Date</th>
+                  <th>Customer</th>
+                  <th>Occasion &amp; Channel</th>
+                  <th>Message</th>
+                </tr>
+              </thead>
+              <tbody id="admin-enquiries-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Studio Settings -->
+        <div class="admin-panel" id="panel-settings">
+          <div class="form-grid" style="align-items: start;">
+            <div class="form-card">
+              <h2 style="font-size: 1.6rem; margin-bottom: 1rem;">Business Contact &amp; Links</h2>
+              <form id="admin-settings-form" style="display:flex; flex-direction:column; gap:1rem;">
+                <div class="form-group">
+                  <label for="st-whatsapp">WhatsApp Number (with country code, no +)</label>
+                  <input type="text" id="st-whatsapp" class="form-control" required placeholder="919876543210" />
+                </div>
+                <div class="form-group">
+                  <label for="st-email">Business Email Address</label>
+                  <input type="email" id="st-email" class="form-control" required placeholder="hello@thepetaldiary.in" />
+                </div>
+                <div class="form-group">
+                  <label for="st-instagram">Instagram URL</label>
+                  <input type="url" id="st-instagram" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label for="st-pinterest">Pinterest URL</label>
+                  <input type="url" id="st-pinterest" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label for="st-city">Studio Location</label>
+                  <input type="text" id="st-city" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn--primary">Save Studio Settings</button>
+              </form>
+            </div>
+
+            <div class="form-card">
+              <h2 style="font-size: 1.6rem; margin-bottom: 1rem;">Change Admin Password</h2>
+              <form id="admin-password-form" style="display:flex; flex-direction:column; gap:1rem;">
+                <div class="form-group">
+                  <label for="pw-current">Current Password</label>
+                  <input type="password" id="pw-current" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="pw-new">New Password (min 6 characters)</label>
+                  <input type="password" id="pw-new" class="form-control" required minlength="6" />
+                </div>
+                <button type="submit" class="btn btn--sage">Update Password</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/seed-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

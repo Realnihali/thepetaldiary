@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frequently Asked Questions | The Petal Diary – Invitations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-host"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>FAQ</span></div>
+        <h1>Frequently Asked Questions</h1>
+        <p>Everything you need to know about ordering, customising, and receiving your digital invitation.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-question" type="button">How do I place an order for an invitation? <span>+</span></button>
+            <div class="faq-answer">Browse our collections, click "Order Design" on any card you love, fill in your event and customisation details, and submit via WhatsApp or Email. We will confirm your details and share your proof promptly.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">How long does customisation take? <span>+</span></button>
+            <div class="faq-answer">Standard catalogue designs are personalised and delivered within 24–48 hours. Bespoke custom-illustrated suites typically take 3–5 business days depending on complexity.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">What file formats will I receive? <span>+</span></button>
+            <div class="faq-answer">You will receive high-resolution JPEG/PNG images optimised for WhatsApp sharing, plus a crisp digital PDF (with clickable Google Maps location links upon request).</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">Can I request text in Hindi or other regional languages? <span>+</span></button>
+            <div class="faq-answer">Yes! We happily accommodate bilingual invitations, regional blessings, and custom religious or cultural motifs.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">How are prices decided? <span>+</span></button>
+            <div class="faq-answer">Each invitation design is individually priced in Indian Rupees (₹) based on its illustration detail, number of pages, and customisation scope.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/seed-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+  </script>
+</body>
+</html>

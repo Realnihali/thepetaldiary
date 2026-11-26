@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | The Petal Diary – Invitations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-host"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Contact Us</span></div>
+        <h1>Contact Our Studio</h1>
+        <p>We would love to hear about your upcoming celebration. Reach us on WhatsApp, Email, or via the form below.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="form-card" style="max-width: 820px; margin: 0 auto;">
+          <form id="contact-form" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="ct-name">Your Name *</label>
+              <input type="text" id="ct-name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="ct-email">Email Address *</label>
+              <input type="email" id="ct-email" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="ct-whatsapp">WhatsApp Number *</label>
+              <input type="tel" id="ct-whatsapp" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="ct-subject">Subject</label>
+              <input type="text" id="ct-subject" class="form-control" placeholder="General Question / Order Follow-up" />
+            </div>
+            <div class="form-group form-group--full">
+              <label for="ct-message">Message *</label>
+              <textarea id="ct-message" class="form-control" required></textarea>
+            </div>
+            <div class="form-group form-group--full">
+              <div class="enquiry-actions">
+                <button type="button" class="btn btn--whatsapp" id="ct-wa" style="flex:1;">Message on WhatsApp</button>
+                <button type="button" class="btn btn--primary" id="ct-email-btn" style="flex:1;">Send Email Enquiry</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/seed-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      async function sendContact(channel) {
+        const name = document.getElementById("ct-name").value.trim();
+        const email = document.getElementById("ct-email").value.trim();
+        const whatsapp = document.getElementById("ct-whatsapp").value.trim();
+        const occasion = document.getElementById("ct-subject").value.trim() || "General Contact";
+        const message = document.getElementById("ct-message").value.trim();
+        if (!name || !email || !whatsapp || !message) {
+          window.PetalUI.showToast("Please complete all required fields.", "error");
+          return;
+        }
+        const settings = await window.PetalStorage.getSettings();
+        const saved = await window.PetalStorage.submitEnquiry({ name, email, whatsapp, occasion, message, channel });
+        if (channel === "whatsapp") {
+          const text = `Hello The Petal Diary! 🌸\n\n(${saved.id}) ${occasion}\n• Name: ${name}\n• Email: ${email}\n• Message: ${message}`;
+          window.open(`https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+          window.PetalUI.showToast("Opening WhatsApp...", "success");
+        } else {
+          if (!saved.emailDispatched) {
+            window.location.href = `mailto:${settings.businessEmail}?subject=${encodeURIComponent(occasion + " (" + saved.id + ")")}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nWhatsApp: ${whatsapp}\n\n${message}`)}`;
+          }
+          window.PetalUI.showToast("Message sent to The Petal Diary!", "success");
+        }
+        document.getElementById("contact-form").reset();
+      }
+      document.getElementById("ct-wa").addEventListener("click", () => sendContact("whatsapp"));
+      document.getElementById("ct-email-btn").addEventListener("click", () => sendContact("email"));
+    });
+  </script>
+</body>
+</html>
