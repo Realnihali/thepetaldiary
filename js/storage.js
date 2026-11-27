@@ -330,7 +330,14 @@
       }
       await ensureSeededIDB();
       const saved = await idbGetMeta("settings");
-      return { ...window.PETAL_CONFIG.defaultSettings, ...(saved || {}) };
+      const merged = { ...window.PETAL_CONFIG.defaultSettings, ...(saved || {}) };
+      if (merged.whatsappNumber === "919876543210") {
+        merged.whatsappNumber = window.PETAL_CONFIG.defaultSettings.whatsappNumber;
+      }
+      if (merged.businessEmail === "hello@thepetaldiary.in") {
+        merged.businessEmail = window.PETAL_CONFIG.defaultSettings.businessEmail;
+      }
+      return merged;
     },
 
     async saveSettings(newSettings) {

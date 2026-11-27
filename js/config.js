@@ -6,8 +6,8 @@ window.PETAL_CONFIG = {
   brandName: "The Petal Diary",
   tagline: "Every invitation tells a story.",
   defaultSettings: {
-    whatsappNumber: "919876543210", // Country code + number without '+'
-    businessEmail: "hello@thepetaldiary.in",
+    whatsappNumber: "919384755948", // Country code + number without '+'
+    businessEmail: "akshayakraman23@gmail.com",
     instagramUrl: "https://instagram.com/thepetaldiary",
     pinterestUrl: "https://pinterest.com/thepetaldiary",
     studioCity: "Jaipur & Mumbai, India",

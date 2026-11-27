@@ -98,8 +98,8 @@ function loadDB() {
       orders: [],
       enquiries: [],
       settings: {
-        whatsappNumber: process.env.WHATSAPP_NUMBER || "919876543210",
-        businessEmail: process.env.BUSINESS_EMAIL || "hello@thepetaldiary.in",
+        whatsappNumber: process.env.WHATSAPP_NUMBER || "919384755948",
+        businessEmail: process.env.BUSINESS_EMAIL || "akshayakraman23@gmail.com",
         instagramUrl: "https://instagram.com/thepetaldiary",
         pinterestUrl: "https://pinterest.com/thepetaldiary",
         studioCity: "Jaipur & Mumbai, India",
